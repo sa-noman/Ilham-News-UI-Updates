@@ -1,0 +1,4 @@
+.ilham-sliding-panes{position:relative;overflow:hidden;min-width:0}
+.ilham-sliding-pane[hidden]{display:none!important}
+.ilham-sliding-pane.is-leaving{position:absolute;inset:0 0 auto;width:100%;pointer-events:none}
+.ilham-sliding-pane a:focus-visible{outline-offset:-3px}
