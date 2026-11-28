@@ -234,3 +234,17 @@
 
 @media(max-width:700px){#publication{--sans:'Hind Siliguri',sans-serif;box-sizing:border-box;height:100%;padding-bottom:var(--dock-height)}#preview{height:100%}#dock-layer{font:15px/1.45 var(--sans);color:#103d34}#dock-layer *{box-sizing:border-box}#dock-layer a{color:inherit;text-decoration:none}#dock-layer button{border:0;background:transparent;font:inherit;cursor:pointer;color:inherit}#dock-layer .dockClose{background:#F6EFD9}#dock-layer .dockChips button[aria-pressed=true]{color:#FFFDF6}#dock-layer h3,#dock-layer p{margin:0}#dock-layer svg{width:23px;height:23px}#dock-layer img{object-fit:cover}#dock-layer .dockSheet{z-index:13}#dock-layer .dockScrim{z-index:12}#dock-layer .mobileDock{z-index:14}#dock-layer .dockChips button:before,#dock-layer .dockChips button:after{pointer-events:none}}
 @font-face{font-family:'Hind Siliguri';src:url('https://raw.githubusercontent.com/sa-noman/Ilham-International-Website/main/public/assets/hind-siliguri-400.ttf')}@font-face{font-family:'Hind Siliguri';font-weight:600;src:url('https://raw.githubusercontent.com/sa-noman/Ilham-International-Website/main/public/assets/hind-siliguri-600.ttf')}
+/* Compact editorial list, keeping the existing palette and animations. */
+@media(max-width:700px){
+#dock-layer .dockChips{gap:6px;padding-inline:12px}
+#dock-layer .dockChips button{font-size:12px;font-weight:700;line-height:1.25;min-height:40px;padding-inline:5px}
+#dock-layer .dockStories{padding-inline:12px}
+#dock-layer .dockStoryGroup{padding-inline:13px;border-radius:14px}
+#dock-layer .dockStory{grid-template-columns:60px minmax(0,1fr);gap:10px;min-height:84px;padding:12px 0}
+#dock-layer .dockStory img{width:60px;height:60px;border-radius:9px}
+#dock-layer .dockStory h3{font-size:15px;font-weight:700;line-height:1.4;letter-spacing:0}
+#dock-layer .dockStory time{font-size:11px;font-weight:400;line-height:1.3;margin-top:4px}
+#dock-layer .dockRanked .dockStory{grid-template-columns:18px minmax(0,1fr);min-height:0}
+#dock-layer .dockStory.dockLead{grid-template-columns:minmax(0,1fr)}
+#dock-layer .dockLead img{width:100%;height:140px}
+}
