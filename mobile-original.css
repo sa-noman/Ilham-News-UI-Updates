@@ -246,3 +246,6 @@
 #dock-layer .dockStory img{background:#e8e5d9;object-fit:cover}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){#dock-layer :is(.dockSheet,.dockScrim,.dockStory){animation-duration:10ms!important;animation-delay:0ms!important}}
+
+/* Ensure the injected dock receives pointer input independently of saved page styles. */
+@media(max-width:700px){#dock-layer{position:relative;z-index:2147483000;pointer-events:auto;isolation:isolate}#dock-layer .dockSheet:not([hidden]),#dock-layer .mobileDock,#dock-layer .dockChips,#dock-layer .dockChips button{pointer-events:auto!important}#dock-layer .dockChips{position:relative;z-index:2;flex-shrink:0}#dock-layer .dockChips button{touch-action:manipulation;cursor:pointer;position:relative}#dock-layer .dockChips button::before,#dock-layer .dockChips button::after{pointer-events:none}#dock-layer .dockStories{position:relative;z-index:1}#dock-layer .mobileDock{z-index:14!important}#dock-layer .dockClose,#dock-layer .dockHandle{pointer-events:auto!important}#dock-layer.is-closing .dockSheet{pointer-events:none!important}}
