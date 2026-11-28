@@ -1,0 +1,16 @@
+/* Reference feedback mapped to actual saved Ilham News DOM. */
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+:root { --ilham-hover-ink: #075449; --ilham-hover-light: #f0d58e; }
+a, a :is(h1,h2,h3,h4), button { transition: color 160ms ease, background-color 160ms ease; }
+a:is(:hover,:focus-visible), a:is(:hover,:focus-visible) :is(h1,h2,h3,h4) { color: var(--ilham-hover-ink); text-decoration: none; }
+[class*="SiteHeader-module__"][class*="__topBar"] a:is(:hover,:focus-visible), footer a:is(:hover,:focus-visible) { color: var(--ilham-hover-light); }
+a:is(:hover,:focus-visible) [class*="__carouselHeadline"],a:is(:hover,:focus-visible) [class*="__leadHeadline"] { color: #fff; }
+:is([class*="__hCardImageWrap"],[class*="__regionThumbWrap"],[class*="__explainerImageWrap"],[class*="__carouselImageWrap"],[class*="HeadlineImage-module__"][class*="__frame"]) { overflow: hidden; }
+a img:not([class*="SiteHeader-module__"][class*="__logo"]):not([class*="__backdrop"]) { transition: scale 450ms ease; }
+a:is(:hover,:focus-visible) img:not([class*="SiteHeader-module__"][class*="__logo"]):not([class*="__backdrop"]) { scale: 1.05; }
+[class*="SiteHeader-module__"][class*="__logo"] { transition: filter 180ms ease; }
+a:is(:hover,:focus-visible) [class*="SiteHeader-module__"][class*="__logo"] { filter: brightness(.93) saturate(1.14); }
+:is([class*="__carouselArrow"],[class*="__carouselPlaybackButton"]):is(:hover,:focus-visible) { color: #e1c783; }
+[class*="__topNewsTab"]:is(:hover,:focus-visible) { color: var(--ilham-hover-ink); background-color: #e7eee9; }
+@media (prefers-reduced-motion: reduce) { a, a :is(h1,h2,h3,h4), button, a img { transition: none !important; } }
+}
