@@ -1,0 +1,76 @@
+/* Phase 02: desktop-only reference hover rules. Map selectors to production DOM. */
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+/* Link and media feedback */
+html {
+  --interactive-ink: #075449;
+  --interactive-light: #f0d58e;
+}
+
+:is(.utility, .videoBand, footer, .sportCover) {
+  --interactive-ink: var(--interactive-light);
+}
+
+a,
+a :is(h1, h2, h3),
+.videoTile strong,
+button {
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+a:is(:hover, :focus-visible),
+:is(.utility, .navBand, .videoBand, footer) a:is(:hover, :focus-visible),
+a:is(:hover, :focus-visible) :is(h1, h2, h3),
+.videoTile:is(:hover, :focus-visible) strong {
+  color: var(--interactive-ink);
+  text-decoration: none;
+}
+
+/* Keep dark text on the pale Telegram buttons. */
+a.tg:is(:hover, :focus-visible) {
+  color: var(--green);
+  background-color: #dfeade;
+}
+
+:is(.iconbutton, .feedTabs button, .tabs button, .filters button, .load):is(:hover, :focus-visible) {
+  color: var(--interactive-ink);
+  background-color: var(--tint);
+}
+
+/* Existing image wrappers must clip overflow; do not change their layout. */
+
+
+
+
+:is(.imageFrame, .videoImage) img {
+  transition: transform 450ms ease;
+}
+
+:is(a, button):is(:hover, :focus-visible) :is(.imageFrame, .videoImage) img,
+.imageFrame:hover img {
+  transform: scale(1.05);
+}
+
+.logo img { transition: filter 180ms ease; }
+.logo:is(:hover, :focus-visible) img { filter: brightness(.93) saturate(1.14); }
+
+@media (prefers-reduced-motion: reduce) {
+  a, a :is(h1, h2, h3), .videoTile strong, button, .logo img, :is(.imageFrame, .videoImage) img { transition: none; }
+}
+
+
+.sectionHead h2 a:is(:hover, :focus-visible) { color: var(--interactive-ink, var(--green)); }
+.watchPlay:is(:hover, :focus-visible) span { background: #e7c57b; }
+.articleActions :is(.articleAction, [data-text-size]) {
+.articleActions :is(.articleAction, [data-text-size]):hover { background: #e7eee9; color: var(--green); }
+.articleActions :is(.articleAction, [data-text-size]):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.articleMore:hover { background: #e7efe7; }
+.articleReadMore a:hover span { text-decoration: underline; }
+.articleGoogleNews:hover { background: #eaf2e9; }
+.articleTags a:hover { background: #eee9d9; }
+  .videoBand .videoArrow:hover {
+.headlineLink:hover .headlineCopy h1,.headlineLink:hover .headlineCopy h2 { color: white; }
+.headlineControls button:hover { background: var(--green); border-color: var(--gold); }
+.headlineControls button:hover { background: transparent; color: #e1c783; }
+.commentFormActions button[type=submit]:hover { background: #10352e; }
+.videoBand .videoArrow:hover { color: #dce8e1; }
+}
