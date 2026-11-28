@@ -1,0 +1,25 @@
+# Ilham News — Developer Handover (V20)
+
+## Start here
+- [Implementation Guide](IMPLEMENTATION-GUIDE.md)
+- [Strict Rules](STRICT-RULES.md)
+- [Testing Checklist](TESTING-CHECKLIST.md)
+
+Only four approved frontend changes:
+1. [Mobile Bottom Navigation](01-Mobile-Navigation/INTEGRATION.md)
+2. [Desktop Hover Effects](02-Hover-Effects/INTEGRATION.md)
+3. [Homepage Section Transitions](03-Section-Transitions/INTEGRATION.md)
+4. [Desktop Footer Redesign](04-Footer-Redesign/INTEGRATION.md)
+
+Original site: https://ilhamnews.com/
+Visual reference: https://sa-noman.github.io/Ilham-News-UI-Updates/?v=20
+Frozen V20 source: https://github.com/sa-noman/Ilham-News-UI-Updates/tree/24aa0a94d264b1c4a3ddde15b47c58c54d5466e7
+
+Do not deploy the preview or replace the existing app. Integrate these feature references into actual production source and existing architecture. No mock data, iframe or preview router is needed. Actual production source/framework/API were not supplied to the handover author; the modules are integration references, not a turnkey production patch. Syntax checks do not replace staging browser/regression tests.
+
+## File map
+- dock.js / dock.css: mobile navigation logic and approved styles, adapted to a live-data/router adapter.
+- hover.css: V20 visual rules; map snapshot selectors to actual components.
+- sliding-tabs.js / .css: reference motion algorithm without demo panels.
+- footer.html / .css: V20 template and styles; resolve real routes before use.
+- Each feature has an INTEGRATION.md with exact behavior and boundaries.
