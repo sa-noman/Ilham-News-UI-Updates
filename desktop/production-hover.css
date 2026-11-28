@@ -4,7 +4,7 @@
 a, a :is(h1,h2,h3,h4), button { transition: color 160ms ease, background-color 160ms ease; }
 a:is(:hover,:focus-visible), a:is(:hover,:focus-visible) :is(h1,h2,h3,h4) { color: var(--ilham-hover-ink); text-decoration: none; }
 [class*="SiteHeader-module__"][class*="__topBar"] a:is(:hover,:focus-visible), footer a:is(:hover,:focus-visible) { color: var(--ilham-hover-light); }
-a:is(:hover,:focus-visible) [class*="__carouselHeadline"],a:is(:hover,:focus-visible) [class*="__leadHeadline"] { color: #fff; }
+a:is(:hover,:focus-visible) [class*="__carouselHeadline"],a:is(:hover,:focus-visible) [class*="__leadHeadline"] { color: var(--ilham-hover-ink) !important; transition: color 160ms ease; }
 :is([class*="__hCardImageWrap"],[class*="__regionThumbWrap"],[class*="__explainerImageWrap"],[class*="__carouselImageWrap"],[class*="HeadlineImage-module__"][class*="__frame"]) { overflow: hidden; }
 a img:not([class*="SiteHeader-module__"][class*="__logo"]):not([class*="__backdrop"]) { transition: scale 450ms ease; }
 a:is(:hover,:focus-visible) img:not([class*="SiteHeader-module__"][class*="__logo"]):not([class*="__backdrop"]) { scale: 1.05; }
