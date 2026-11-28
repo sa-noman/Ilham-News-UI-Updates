@@ -65,6 +65,17 @@ function dockNews(index,chip) {
   return select(tag);
 }
 
+function dockRelativeTime(item,now=Date.now()){
+  const raw=String(item.date||'');
+  const stamp=Date.parse(/(?:Z|[+-]\d\d:\d\d)$/.test(raw)?raw:raw+'+06:00');
+  if(!Number.isFinite(stamp))return '';
+  const mins=Math.max(0,Math.floor((now-stamp)/60000));
+  if(mins<1)return 'এইমাত্র';
+  if(mins<60)return bn(mins)+' মিনিট আগে';
+  const hours=Math.floor(mins/60);
+  if(hours<24)return bn(hours)+' ঘণ্টা আগে';
+  return bn(Math.floor(hours/24))+' দিন আগে';
+}
 function renderDockStories() {
   const section = dockSections[dockActive];
   const list = document.querySelector('.dockStories');
@@ -76,7 +87,7 @@ function renderDockStories() {
       ? `<span class="dockRank" aria-hidden="true">${bn(index+1)}</span>`
       : `<img src="${safe(item.image)}" alt="" loading="${index===0?'eager':'lazy'}">`;
     return `<a class="dockStory${lead?' dockLead':''}" href="${url('article',item.id)}" style="--enter-delay:${140+index*40}ms">
-      ${picture}<div><h3>${safe(item.title)}</h3>${lead||ranked?'':`<time>${date(item)} · ${clock(item)}</time>`}</div></a>`;
+      ${picture}<div><h3>${safe(item.title)}</h3><time>${dockRelativeTime(item)}</time></div></a>`;
   }).join('');
   const target = dockActive===3 && dockChip>0 ? section.chips[dockChip] : section.section;
   list.innerHTML = (rows ? `<div class="dockStoryGroup${ranked?' dockRanked':''}">${rows}</div>` : '<p class="dockEmpty">এই বিভাগে এখনো কোনো খবর নেই।</p>');
