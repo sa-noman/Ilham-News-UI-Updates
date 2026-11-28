@@ -19,3 +19,5 @@
 @media(min-width:1380px){#ilham-reference-footer .wrap{width:min(94vw,1450px);max-width:100%}}
 #ilham-reference-footer a:is(:hover,:focus-visible){color:#f0d58e}#ilham-reference-footer a.tg:is(:hover,:focus-visible){color:#093f33;background:#dfeade}
 @media(prefers-reduced-motion:reduce){#ilham-reference-footer a{transition:none}}
+
+#ilham-reference-footer{font-family:solaimanLipi,"solaimanLipi Fallback",sans-serif}#ilham-reference-footer :is(h2,p,a,span){font-family:inherit}#ilham-reference-footer h2{font-weight:700}#ilham-reference-footer .footMark>span,#ilham-reference-footer .footerGrid section>a,#ilham-reference-footer .footCategories>a,#ilham-reference-footer .telegramBox p,#ilham-reference-footer .footBase{font-weight:400}
