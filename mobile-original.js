@@ -107,7 +107,7 @@ function renderDockSection() {
 }
 
 function setDockBackgroundInert(inert) {
-  document.querySelectorAll('#publication > :is(header,main,footer), body > .skip').forEach(el=>{el.inert=inert;});
+  document.getElementById('publication').inert=inert;
 }
 
 function openDock(index) {
@@ -230,51 +230,27 @@ document.addEventListener('keydown',event=>{
   }
 });
 
-document.addEventListener('click',event=>{
-  const trigger=event.target.closest('[data-dock-tab]');
-  if(trigger && dockMedia.matches){
-    event.preventDefault(); event.stopImmediatePropagation();
-    const index=Number(trigger.dataset.dockTab);
-    if (index===0) {
-      if (dockClosing || dockHistoryPending) return;
-      const onFeed=pageState()[0]==='home';
-      dockActive=0;
-      document.querySelector('.mobileDock [aria-current]')?.removeAttribute('aria-current');
-      trigger.setAttribute('aria-current','page');
-      if (dockOpen) closeDock(onFeed ? {} : {destination:trigger.hash});
-      else if (!onFeed) location.hash=trigger.hash;
-      if (onFeed) {
-        if (dockClosing) dockScrollY=0;
-        else window.scrollTo(0,0);
-      }
-    } else {
-      openDock(index);
-    }
-    return;
-  }
-  if(!dockOpen) return;
-  if(event.target.closest('[data-dock-close]')) { closeDock(); return; }
-  if(event.target.closest('.dockHandle')) { toggleDockHeight(); return; }
-  const chip=event.target.closest('[data-dock-chip]');
-  if(chip){
-    event.preventDefault(); event.stopImmediatePropagation();
-    if(dockChip===Number(chip.dataset.dockChip))return;
-    dockChip=Number(chip.dataset.dockChip);
-    chip.parentElement.querySelectorAll('[data-dock-chip]').forEach(b=>b.setAttribute('aria-pressed',String(b===chip)));
-    chip.setAttribute('aria-pressed','true');
-    renderDockStories();
-    return;
-  }
-  const link=event.target.closest('.dockStories a, .dockActions a');
-  if(link){
-    event.preventDefault();
-    closeDock({destination:link.hash});
-  }
-},true);
+function bindDockControls(layer){
+  layer.querySelectorAll('[data-dock-tab]').forEach(tab=>tab.addEventListener('click',e=>{
+    e.preventDefault();e.stopPropagation();
+    const index=Number(tab.dataset.dockTab);
+    if(index===0){dockActive=0;layer.querySelectorAll('[data-dock-tab]').forEach(b=>{if(b===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(dockOpen)closeDock();if(pageState()[0]!=='home')location.hash='#home';else if(dockClosing)dockScrollY=0;else window.scrollTo(0,0);}
+    else openDock(index);
+  }));
+  layer.querySelectorAll('[data-dock-close]').forEach(b=>b.addEventListener('click',()=>closeDock()));
+  layer.querySelector('.dockHandle').addEventListener('click',()=>toggleDockHeight());
+  layer.querySelector('.dockChips').addEventListener('click',e=>{
+    const chip=e.target.closest('[data-dock-chip]');if(!chip||!dockOpen)return;
+    e.preventDefault();e.stopPropagation();const next=Number(chip.dataset.dockChip);if(next===dockChip)return;
+    dockChip=next;layer.querySelectorAll('[data-dock-chip]').forEach(b=>b.setAttribute('aria-pressed',String(b===chip)));renderDockStories();
+  });
+  layer.querySelectorAll('.dockStories,.dockActions').forEach(group=>group.addEventListener('click',e=>{const link=e.target.closest('a');if(link){e.preventDefault();closeDock({destination:link.hash})}}));
+}
+
 
 
 const pub=document.querySelector('[class*="ResponsiveHome-module__"][class*="__page"]');if(!pub)throw Error('Original mobile page missing');pub.id='publication';const originalHeader=pub.querySelector('header'),logo=originalHeader.querySelector('img').cloneNode(true);const header=document.createElement('header');header.className='ilhamMobileHeader';header.innerHTML='<button class="menu" aria-label="মেনু"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a href="https://ilhamnews.com/" aria-label="Ilham News"></a><div class="right"><button class="search" aria-label="অনুসন্ধান"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button><button class="bell" aria-label="বিজ্ঞপ্তি"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>';header.querySelector('a').append(logo);originalHeader.replaceWith(header);pub.querySelectorAll('[class*="MobileBottomBar-module__"]').forEach(e=>e.remove());header.querySelector('.menu').onclick=()=>openDock(1);header.querySelector('.search').onclick=()=>{const q=prompt('সংবাদ খুঁজুন');if(q)window.open('https://ilhamnews.com/?s='+encodeURIComponent(q),'_blank','noopener')};header.querySelector('.bell').onclick=()=>openDock(2);
 const main=pub.querySelector('main'),originalNodes=[...main.childNodes];let carouselTimer;function initCarousel(){clearInterval(carouselTimer);const section=main.querySelector('[class*="__headlineSection"]');if(!section)return;const track=section.querySelector('[class*="__carouselTrack"]'),slides=[...track.children],dots=[...section.querySelectorAll('[class*="__carouselDots"] button')],left=section.querySelector('[class*="__carouselArrowLeft"]'),right=section.querySelector('[class*="__carouselArrowRight"]'),pause=section.querySelector('[class*="__carouselPlaybackButton"]');let active=0,playing=true;const activeClass=dots.find(d=>[...d.classList].some(c=>c.endsWith('__carouselDotActive')))?.classList[0]||'ResponsiveHome-module__szx9Aa__carouselDotActive';function mark(i){active=i;dots.forEach((d,j)=>{d.classList.toggle(activeClass,j===i);d.setAttribute('aria-current',String(j===i))});slides.forEach((s,j)=>{const f=s.querySelector('[class*="__carouselProgressFill"]');if(f)f.style.transform='scaleX('+(j===i?0.75:0)+')'});left.disabled=i===0;right.disabled=i===slides.length-1}function go(i,smooth=true){i=(i+slides.length)%slides.length;track.scrollTo({left:i*track.clientWidth,behavior:smooth&&!dockMotion.matches?'smooth':'instant'});mark(i)}left.onclick=()=>go(active-1);right.onclick=()=>go(active+1);dots.forEach((d,i)=>d.onclick=()=>go(i));pause.onclick=()=>{playing=!playing;pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'স্বয়ংক্রিয় খবর বদলানো বন্ধ করুন':'স্বয়ংক্রিয় খবর বদলানো চালু করুন')};pause.textContent='Ⅱ';track.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth)));if(i!==active)mark(i)},{passive:true});requestAnimationFrame(()=>go(0,false));carouselTimer=setInterval(()=>{if(playing&&!dockOpen&&!document.hidden&&!dockMotion.matches)go(active+1)},6000)}
-function renderDemo(){const [page,param]=pageState();clearInterval(carouselTimer);if(page==='home'){main.replaceChildren(...originalNodes);initCarousel()}else{const items=page==='article'?wire.filter(n=>n.id===param):page==='latest'?wire:select(param);main.innerHTML='<div class="ilhamDemoResults"><h2>'+safe(page==='article'?'সংবাদ প্রিভিউ':page==='latest'?'সর্বশেষ':param)+'</h2>'+items.map(n=>'<a href="https://ilhamnews.com/" target="_blank" rel="noopener">'+safe(n.title)+'<br><small>নমুনা ডেটা</small></a>').join('')+'</div>'}dockActive=-1;pub.querySelector('#dock-layer')?.remove();pub.insertAdjacentHTML('beforeend',mobileDock(page,param))}
+function renderDemo(){const [page,param]=pageState();clearInterval(carouselTimer);if(page==='home'){main.replaceChildren(...originalNodes);initCarousel()}else{const items=page==='article'?wire.filter(n=>n.id===param):page==='latest'?wire:select(param);main.innerHTML='<div class="ilhamDemoResults"><h2>'+safe(page==='article'?'সংবাদ প্রিভিউ':page==='latest'?'সর্বশেষ':param)+'</h2>'+items.map(n=>'<a href="https://ilhamnews.com/" target="_blank" rel="noopener">'+safe(n.title)+'<br><small>নমুনা ডেটা</small></a>').join('')+'</div>'}dockActive=-1;document.getElementById('dock-layer')?.remove();document.body.insertAdjacentHTML('beforeend',mobileDock(page,param));bindDockControls(document.getElementById('dock-layer'))}
 window.addEventListener('hashchange',()=>{if(dockOpen)closeDock({fromHistory:true});if(dockClosing)finishDockClose(false);renderDemo();window.scrollTo(0,0)});renderDemo();
 })();
