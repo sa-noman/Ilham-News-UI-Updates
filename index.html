@@ -1,1 +1,7 @@
-<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ilham News UI Updates</title><style>body{margin:0;background:#eae8e2;font:16px system-ui;text-align:center;color:#103d34}iframe{display:block;margin:auto;width:min(100%,390px);height:calc(100dvh - 70px);border:1px solid #cbd5d1;background:white}header{padding:12px;font-size:14px}a{color:inherit}</style><header>Phase 01 · Bottom Navigation Demo · <a href="preview.html">পূর্ণ স্ক্রিন</a></header><iframe src="preview.html" title="Ilham News mobile preview"></iframe></html>
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ilham News UI Updates</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#edf0f1}iframe{display:block;width:100%;height:100%;height:100dvh;border:0}</style></head><body><iframe id="preview" title="Ilham News responsive preview"></iframe><script>
+const mobile=matchMedia('(max-width: 700px)');
+const frame=document.getElementById('preview');
+function sync(){const target=mobile.matches?'preview.html':'desktop/index.html';if(frame.getAttribute('src')!==target)frame.setAttribute('src',target)}
+sync();mobile.addEventListener('change',sync);
+</script><noscript><a href="preview.html">Mobile preview</a> · <a href="desktop/index.html">Desktop preview</a></noscript></body></html>
