@@ -46,12 +46,10 @@ function selectSlidingTab(button) {
 
 
 
-const labels=['সর্বশেষ','সবচেয়ে পঠিত','সবচেয়ে আলোচিত'];
-const candidates=[...doc.querySelectorAll('button')].filter(b=>b.textContent.trim()===labels[0]);
-for(const first of candidates){
-const tabs=first.parentElement,buttons=[...tabs.querySelectorAll('button')];
-if(buttons.length!==3||!buttons.every((b,k)=>b.textContent.trim()===labels[k])||tabs.dataset.ilhamSlide)continue;
-const list=tabs.nextElementSibling;if(!list)continue;
+for(const tabs of doc.querySelectorAll('[class*="__topNewsTabs"]')){
+const buttons=[...tabs.querySelectorAll('button')],first=buttons[0];
+if(buttons.length!==3||tabs.dataset.ilhamSlide)continue;
+const list=tabs.nextElementSibling;if(!list||!list.className.includes('__topNewsList'))continue;
 const sample=list.querySelector('a');if(!sample)continue;
 const activeClass=[...first.classList].find(c=>/Active$/.test(c));
 const viewport=doc.createElement('div');viewport.className='ilham-top-sliding-panes';
@@ -68,6 +66,7 @@ const title=link.querySelector('h1,h2,h3,h4,[class*="Title"],[class*="Headline"]
 if(title)title.textContent=items[n].title;else {const node=[...link.childNodes].find(x=>x.nodeType===3&&x.textContent.trim().length>12);if(node)node.textContent=items[n].title;else continue;}
 link.href='https://ilhamnews.com/?s='+encodeURIComponent(items[n].title);pane.append(row);
 }
+if(!pane.children.length){const msg=doc.createElement('p');msg.textContent='এই বিভাগে এখনো কোনো সংবাদ নেই।';msg.style.padding='12px';pane.append(msg)}
 viewport.append(pane);panels.push(pane);
 }
 tabs.dataset.ilhamSlide='1';tabs.setAttribute('role','tablist');
