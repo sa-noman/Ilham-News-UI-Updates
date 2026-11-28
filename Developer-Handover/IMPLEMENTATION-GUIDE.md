@@ -1,12 +1,17 @@
 # Implementation Guide — Ilham News V20
 
 ## Objective
-মূল ওয়েবসাইট পুনর্নির্মাণ বা প্রতিস্থাপন নয়। বিদ্যমান frontend ও backend অক্ষত রেখে কেবল অনুমোদিত চারটি UI enhancement বাস্তবায়ন করতে হবে। Use English technical identifiers below; this specification is intentionally framework-neutral.
+This is not a website rebuild or replacement. Implement only the four approved UI enhancements while preserving the existing frontend and backend. This specification is intentionally framework-neutral.
 
 Original: https://ilhamnews.com/
 Approved visual reference: https://sa-noman.github.io/Ilham-News-UI-Updates/?v=20
 Reference motion/design source: https://github.com/sa-noman/Ilham-International-Website
 Frozen preview commit: 24aa0a94d264b1c4a3ddde15b47c58c54d5466e7
+
+## Delivery and fallback
+- GitHub handover: https://github.com/sa-noman/Ilham-News-UI-Updates/tree/main/Developer-Handover
+- Downloadable handover-only ZIP: https://github.com/sa-noman/Ilham-News-UI-Updates/archive/refs/heads/developer-handover-v20.zip
+- If GitHub access, cloning, or integration fails, extract the saved ZIP and follow [Manual / Offline Implementation Guide](MANUAL-IMPLEMENTATION-GUIDE.md). Both methods require the actual production source; neither authorizes deploying the preview.
 
 ## 0. Inspect the actual application and establish baseline
 1. Work in the actual production source repository, not this preview repository. Identify framework, routing, client/server boundaries, existing responsive breakpoints, layout, cards, tab components, footer, live query/cache, taxonomy, and ranking/comment sources.
