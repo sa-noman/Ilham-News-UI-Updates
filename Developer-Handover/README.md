@@ -4,6 +4,10 @@
 - [Implementation Guide](IMPLEMENTATION-GUIDE.md)
 - [Strict Rules](STRICT-RULES.md)
 - [Testing Checklist](TESTING-CHECKLIST.md)
+- [Manual / Offline Implementation Guide](MANUAL-IMPLEMENTATION-GUIDE.md)
+- [Download handover-only ZIP](https://github.com/sa-noman/Ilham-News-UI-Updates/archive/refs/heads/developer-handover-v20.zip)
+
+If GitHub is unavailable after download, extract the saved ZIP and follow the manual guide. Do not deploy the ZIP directly.
 
 Only four approved frontend changes:
 1. [Mobile Bottom Navigation](01-Mobile-Navigation/INTEGRATION.md)
