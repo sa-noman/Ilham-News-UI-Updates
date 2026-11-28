@@ -65,6 +65,8 @@ function dockNews(index,chip) {
   return select(tag);
 }
 
+const thumbCache=new Map();const thumbBlank='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22%3E%3Crect width=%2260%22 height=%2260%22 fill=%22%23e8e5d9%22/%3E%3C/svg%3E';
+function hydrateThumbs(list){for(const img of list.querySelectorAll('img[data-thumb]')){const url=img.dataset.thumb;if(!thumbCache.has(url)){thumbCache.set(url,Promise.resolve(parent.ilhamThumb(url)).catch(()=>thumbBlank))}thumbCache.get(url).then(data=>{if(img.isConnected)img.src=data})}}
 function renderDockStories() {
   const section = dockSections[dockActive];
   const list = document.querySelector('.dockStories');
@@ -74,7 +76,7 @@ function renderDockStories() {
     const lead = !section.layout && index===0;
     const picture = ranked
       ? `<span class="dockRank" aria-hidden="true">${bn(index+1)}</span>`
-      : `<img src="${safe(item.image)}" alt="" loading="${index===0?'eager':'lazy'}">`;
+      : `<img src="${thumbBlank}" data-thumb="${safe(item.image)}" alt="">`;
     return `<a class="dockStory${lead?' dockLead':''}" href="${url('article',item.id)}" style="--enter-delay:${140+index*40}ms">
       ${picture}<div><h3>${safe(item.title)}</h3>${lead||ranked?'':`<time>${date(item)} · ${clock(item)}</time>`}</div></a>`;
   }).join('');
@@ -84,6 +86,8 @@ function renderDockStories() {
   moreLink.href = url(section.route,target);
   moreLink.textContent = (ranked?'সব সর্বশেষ দেখুন':'সব দেখুন') + ' ›';
   list.scrollTop = 0;
+  hydrateThumbs(list);
+  if(dockOpen&&!dockMotion.matches) list.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:300,easing:"ease-out"});
 }
 
 function renderDockSection() {
