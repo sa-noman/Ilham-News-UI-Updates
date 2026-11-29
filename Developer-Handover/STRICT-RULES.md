@@ -9,3 +9,5 @@
 - Scope CSS to intended components; preserve focus and reduced-motion preferences. Do not weaken CSP or other security protections.
 - Work on a feature branch; review, staging and approval first. No direct production edits/force push. Save baseline and rollback plan.
 - If a requirement conflicts with actual source, report and request approval; do not silently change unrelated functionality. Never share credentials or private data in handover/logs.
+
+- Do not copy browser-extension-specific cleanup from the saved-page preview. Fix only application-owned UI issues.
