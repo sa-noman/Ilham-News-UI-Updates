@@ -1,4 +1,4 @@
-# Manual / Offline Implementation Guide — Ilham News V20
+# Manual / Offline Implementation Guide — Ilham News V21
 
 ## Purpose
 
@@ -48,6 +48,8 @@ Source files: 03-Section-Transitions/sliding-tabs.js and sliding-tabs.css; read 
 - Maintain real data and existing selected-state logic. Use unique tab/panel IDs, aria-controls/aria-selected and hidden/inert states. Keep outgoing and incoming panels mounted until the animation finishes. Adapt to framework lifecycle instead of fighting its DOM updates.
 - Use the reference 380ms easing/direction, cancel previous animation on rapid switches, preserve keyboard and reduced-motion behavior.
 - Verify the five region tabs and three top-news tabs display actual distinct lists. Never use mock rankings or copied preview headlines. If genuine popularity/discussion metrics are unavailable, report the blocker rather than changing the backend.
+
+The mobile homepage International and Top News tab groups, and the same two groups inside the mobile bottom sheet, must use the identical 380ms directional horizontal slide as desktop (cubic-bezier(.3,.7,.2,1)). Animate content only; keep the header, chip positions, other dock sections and opening/closing behavior unchanged. Respect reduced motion and cancel an in-flight slide before switching again.
 
 ### 4. Desktop Footer Redesign
 
