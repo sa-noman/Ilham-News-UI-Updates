@@ -76,9 +76,35 @@ function dockRelativeTime(item,now=Date.now()){
   if(hours<24)return bn(hours)+' ঘণ্টা আগে';
   return bn(Math.floor(hours/24))+' দিন আগে';
 }
+/* Directional chip transition: international and top news only. */
+const dockChipTransitions=new WeakMap();
+function cancelDockChipSlide(list){if(list)dockChipTransitions.get(list)?.();}
+function slideDockChip(list,render,direction,reduced){
+  cancelDockChipSlide(list);
+  const old=list.firstElementChild;
+  if(!old||reduced||typeof old.animate!=='function'){render();return}
+  const listBox=list.getBoundingClientRect(),oldBox=old.getBoundingClientRect();
+  render();
+  const next=list.firstElementChild;
+  if(!next)return;
+  old.classList.add('dockChipSettled','dockChipOutgoing');
+  next.classList.add('dockChipSettled');
+  old.setAttribute('aria-hidden','true');old.inert=true;
+  old.style.left=(oldBox.left-listBox.left-list.clientLeft)+'px';
+  old.style.top=(oldBox.top-listBox.top-list.clientTop)+'px';
+  old.style.width=oldBox.width+'px';
+  list.append(old);
+  const opt={duration:380,easing:'cubic-bezier(.3,.7,.2,1)'};
+  const enter=next.animate([{transform:`translateX(${direction*100}%)`},{transform:'translateX(0)'}],opt);
+  const exit=old.animate([{transform:'translateX(0)'},{transform:`translateX(${-direction*100}%)`}],opt);
+  const finish=()=>{enter.onfinish=null;enter.cancel();exit.cancel();old.remove();dockChipTransitions.delete(list)};
+  dockChipTransitions.set(list,finish);enter.onfinish=finish;
+}
+
 function renderDockStories() {
   const section = dockSections[dockActive];
   const list = document.querySelector('.dockStories');
+  cancelDockChipSlide(list);
   const ranked = section.layout==='ranked';
   const items = dockNews(dockActive,dockChip).slice(0,section.limit ?? (section.layout ? wire.length : 6));
   const rows = items.map((item,index)=>{
@@ -144,6 +170,7 @@ function openDock(index) {
 }
 
 function finishDockClose(restoreFocus=true) {
+  cancelDockChipSlide(document.querySelector('.dockStories'));
   clearTimeout(dockHideTimer);
   dockResize?.cancel();
   dockResize=null;
@@ -230,7 +257,7 @@ document.addEventListener('keydown',event=>{
     closeDock();
   }
   if(event.key!=='Tab') return;
-  const stops=[...document.querySelectorAll('#dock-layer button, #dock-layer a')].filter(el=>!el.closest('[hidden]'));
+  const stops=[...document.querySelectorAll('#dock-layer button, #dock-layer a')].filter(el=>!el.closest('[hidden],[inert]'));
   const index=stops.indexOf(document.activeElement);
   if(index<0 || (event.shiftKey?index===0:index===stops.length-1)){
     event.preventDefault();
@@ -265,10 +292,12 @@ document.addEventListener('click',event=>{
   if(event.target.closest('.dockHandle')) { toggleDockHeight(); return; }
   const chip=event.target.closest('[data-dock-chip]');
   if(chip && dockChip!==Number(chip.dataset.dockChip)){
+    const previousChip=dockChip;
     dockChip=Number(chip.dataset.dockChip);
     chip.parentElement.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed','false');
     chip.setAttribute('aria-pressed','true');
-    renderDockStories();
+    if(dockActive===1||dockActive===2)slideDockChip(document.querySelector('.dockStories'),renderDockStories,dockChip>previousChip?1:-1,dockMotion.matches);
+    else renderDockStories();
   }
   const link=event.target.closest('.dockStories a, .dockActions a');
   if(link){
