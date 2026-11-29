@@ -30,8 +30,10 @@ All boxes initially unchecked. Record commit, date, device/browser, viewport, re
 
 - [ ] On mobile, both homepage tab groups and both matching bottom-sheet groups have the same 380ms direction/easing as desktop; rapid switches and reduced motion work; other navigation stays unchanged.
 
+- [ ] At 360 × 800 and other mobile sizes, tap each visible homepage International tab (including America, Asia, Europe, Africa) and each Top News tab; verify the active indicator, correct live news list, and slide animation. Test actual pointer/touch events, not only programmatic clicks. Ensure no application overlay blocks these controls.
+
 ## Footer
-- [ ] Desktop matches V20; correct font/logo and no broken images.
+- [ ] Desktop matches V22; correct font/logo and no broken images.
 - [ ] Category/institution/social/Telegram links verified; legal/newsletter functionality retained.
 - [ ] Mobile footer unaffected.
 
