@@ -1,10 +1,10 @@
-# Implementation Guide — Ilham News V20
+# Implementation Guide — Ilham News V21
 
 ## Objective
 This is not a website rebuild or replacement. Implement only the four approved UI enhancements while preserving the existing frontend and backend. This specification is intentionally framework-neutral.
 
 Original: https://ilhamnews.com/
-Approved visual reference: https://sa-noman.github.io/Ilham-News-UI-Updates/?v=20
+Approved visual reference: https://sa-noman.github.io/Ilham-News-UI-Updates/?v=21
 Reference motion/design source: https://github.com/sa-noman/Ilham-International-Website
 Frozen preview commit: 24aa0a94d264b1c4a3ddde15b47c58c54d5466e7
 
@@ -30,6 +30,8 @@ Use 02-Hover-Effects/hover.css and INTEGRATION.md. Map the selectors to the actu
 ## 3. Section Transitions
 Use 03-Section-Transitions/sliding-tabs.js and sliding-tabs.css and INTEGRATION.md.
 Add the 380ms directional slide only to the existing International and Top News homepage tab groups, in every responsive variant where those groups appear. Reuse original data/selected state and existing markup. Keep outgoing/incoming content mounted through the animation; do not fabricate most-read/discussed lists. Preserve original style, ranking count and links. Handle rapid switching, asynchronous loading, no results, failures, keyboard navigation, reduced motion and unmount cleanup.
+
+The mobile homepage International and Top News tab groups, and the same two groups inside the mobile bottom sheet, must use the identical 380ms directional horizontal slide as desktop (cubic-bezier(.3,.7,.2,1)). Animate content only; keep the header, chip positions, other dock sections and opening/closing behavior unchanged. Respect reduced motion and cancel an in-flight slide before switching again.
 
 ## 4. Desktop Footer
 Use 04-Footer-Redesign/footer.html, footer.css and INTEGRATION.md. Integrate the approved design within the current desktop footer component. Resolve data-route placeholders using the actual existing URLs. Keep mobile footer unchanged. Existing newsletter and legally required links/functions must remain reachable; get owner approval for placement if required. No redesign elsewhere.

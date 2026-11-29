@@ -28,6 +28,8 @@ All boxes initially unchecked. Record commit, date, device/browser, viewport, re
 - [ ] Both directions slide 380ms, rapid taps recover, no blank/duplicate list or stuck height.
 - [ ] Existing styling/counts/links intact; keyboard navigation and reduced motion work.
 
+- [ ] On mobile, both homepage tab groups and both matching bottom-sheet groups have the same 380ms direction/easing as desktop; rapid switches and reduced motion work; other navigation stays unchanged.
+
 ## Footer
 - [ ] Desktop matches V20; correct font/logo and no broken images.
 - [ ] Category/institution/social/Telegram links verified; legal/newsletter functionality retained.
