@@ -251,3 +251,6 @@
 
 /* Apply reserve spacing to actual content wrapper, not the portal. Merge with existing padding. */
 @media(max-width:700px){.ilham-dock-space{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}#ilham-dock-mount{--dock-height:calc(64px + env(safe-area-inset-bottom,0px));--dock-bottom:0px;--sans:var(--ilham-existing-bengali-font,SolaimanLipi,sans-serif)}#dock-layer .dockChips button{min-height:44px}}
+
+/* V21: same directional slide as desktop homepage tabs; no double row animation. */
+@media(max-width:700px){#dock-layer .dockStories{position:relative;overflow-x:hidden}#dock-layer .dockChipOutgoing{position:absolute;pointer-events:none;z-index:1;margin:0}#dock-layer .dockChipSettled .dockStory{animation:none!important;opacity:1;transform:none}}
