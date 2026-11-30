@@ -10,10 +10,10 @@ Only International (international/America/Asia/Europe/Africa) and Top News (late
 
 Provided helper is a DOM reference. It has no network or mock data. Verify both directions, rapid clicks, cleanup and all eight tabs in actual staging browsers.
 
-## Mobile parity (V22)
+## Mobile parity (V23)
 The mobile homepage International and Top News tab groups, and the same two groups inside the mobile bottom sheet, must use the identical 380ms directional horizontal slide as desktop (cubic-bezier(.3,.7,.2,1)). Animate content only; keep the header, chip positions, other dock sections and opening/closing behavior unchanged. Respect reduced motion and cancel an in-flight slide before switching again.
 Use the supplied dock helper for the mobile sheet; use the existing homepage tab algorithm for the homepage itself. Do not treat desktop-only testing as sufficient.
 
-## V22 acceptance
+## V23 acceptance
 V22 preview-only correction: the saved HTML contained a captured browser-extension overlay ([data-lastpass-root]); the preview removes it before initializing the homepage tabs. Do not port extension-specific DOM removal into production. Use the actual application markup, confirm touch/pointer hit targets with normal browser behavior, and fix only application-owned stacking, overlays, or event bindings if necessary.
 At 360 × 800, verify each of the five regional and three top-news tabs on the actual homepage by touch, including rapid switching in both directions. Test desktop separately. Check click hit-testing and absence of transparent application overlays.
