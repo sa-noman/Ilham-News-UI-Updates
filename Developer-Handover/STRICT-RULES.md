@@ -1,6 +1,6 @@
 # Strict implementation rules
 
-- Only four approved changes: mobile bottom navigation, desktop hover, homepage tab transitions, desktop footer. No full redesign/rewrite.
+- Only four approved changes: mobile bottom navigation, desktop hover, homepage tab transitions, shared responsive footer. No full redesign/rewrite.
 - Do not replace the original frontend, root document, routing or build architecture. Do not deploy the preview index.html, SingleFile snapshot, iframe, reconstructed header, hardcoded news, mock popularity/comment data or demo router.
 - Do not modify backend services, API contracts, database schema/data, migrations, authentication/authorization, CMS/admin, editorial publishing workflow, server config, secrets or infrastructure.
 - Keep existing frontend framework, routes/URLs, article pages, search, pagination, newsletter, notifications, ads, analytics, metadata, SEO, accessibility and any other existing functionality.
