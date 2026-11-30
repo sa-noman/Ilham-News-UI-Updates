@@ -33,9 +33,9 @@ All boxes initially unchecked. Record commit, date, device/browser, viewport, re
 - [ ] At 360 × 800 and other mobile sizes, tap each visible homepage International tab (including America, Asia, Europe, Africa) and each Top News tab; verify the active indicator, correct live news list, and slide animation. Test actual pointer/touch events, not only programmatic clicks. Ensure no application overlay blocks these controls.
 
 ## Footer
-- [ ] Desktop matches V22; correct font/logo and no broken images.
+- [ ] Desktop and mobile match V23 shared design; correct font/logo and no broken images.
 - [ ] Category/institution/social/Telegram links verified; legal/newsletter functionality retained.
-- [ ] Mobile footer unaffected.
+- [ ] Mobile footer has the same content/design as desktop with responsive stacked layout; no horizontal overflow or overlap with fixed navigation.
 
 ## Regression and release
 - [ ] Existing home, categories, article, search, carousel/pause, notifications, newsletter, auth/admin/CMS (authorized tests only), publishing, ads/analytics work as before.
