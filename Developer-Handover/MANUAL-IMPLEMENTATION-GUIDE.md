@@ -1,4 +1,4 @@
-# Manual / Offline Implementation Guide — Ilham News V22
+# Manual / Offline Implementation Guide — Ilham News V23
 
 ## Purpose
 
@@ -7,7 +7,7 @@ This is a fallback delivery method for the same four approved frontend enhanceme
 ## A. Obtain and retain the files
 
 1. Download the handover-only ZIP:
-   https://github.com/sa-noman/Ilham-News-UI-Updates/archive/refs/heads/developer-handover-v22.zip
+   https://github.com/sa-noman/Ilham-News-UI-Updates/archive/refs/heads/developer-handover-v23.zip
 2. Extract it with Windows Extract All, macOS Archive Utility, or an equivalent local ZIP tool. Open the Developer-Handover folder. Keep an untouched backup of the ZIP. The ZIP contains the feature sources and instructions; no GitHub connection is required to read them once downloaded.
 3. If downloading the ZIP itself is unavailable, ask the project owner for their previously downloaded copy by email or file transfer. Do not recreate missing code from screenshots or use an unrelated version.
 4. Read README.md, IMPLEMENTATION-GUIDE.md, STRICT-RULES.md, TESTING-CHECKLIST.md and the individual INTEGRATION.md files before modifying the production source.
@@ -29,7 +29,7 @@ Source files: 01-Mobile-Navigation/dock.js and dock.css; read its INTEGRATION.md
 - If using the supplied JS helper, import mountIlhamDock from the copied module, mount once into a container with id ilham-dock-mount outside the inert background, and pass the real mount/background elements and application adapter.
 - Implement adapter.getNews({index,chip,category}) using the existing query/cache and actual taxonomy; adapter.url(route,param), adapter.navigate(route,param), and adapter.isHome() must use the real router. Use existing loading/error state and refresh/subscription hooks; connect Back/route changes to the app's current modal conventions. Clean up on unmount.
 - Copy the CSS into the existing scoped stylesheet, use the site's current SolaimanLipi font, reserve bottom space without covering content, and preserve safe areas. Do not include a second competing dock.
-- Validate all five buttons, all subcategories, open/close, expand/collapse, focus, scroll, genuine relative timestamps, images and links. Keep the V22 timing and colors.
+- Validate all five buttons, all subcategories, open/close, expand/collapse, focus, scroll, genuine relative timestamps, images and links. Keep the V23 timing and colors.
 
 ### 2. Desktop Hover Effects
 
@@ -53,14 +53,14 @@ The mobile homepage International and Top News tab groups, and the same two grou
 
 V22 preview-only correction: the saved HTML contained a captured browser-extension overlay ([data-lastpass-root]); the preview removes it before initializing the homepage tabs. Do not port extension-specific DOM removal into production. Use the actual application markup, confirm touch/pointer hit targets with normal browser behavior, and fix only application-owned stacking, overlays, or event bindings if necessary.
 
-### 4. Desktop Footer Redesign
+### 4. Responsive Footer Redesign
 
 Source files: 04-Footer-Redesign/footer.html and footer.css; read its INTEGRATION.md.
 
-- Open the actual desktop footer component. Copy the supplied footer markup into the component's existing template/JSX equivalent, adapting syntax and scoped CSS as necessary. Do not replace the page shell or mobile footer.
+- Open the actual footer component(s). Copy the supplied footer markup into the component's existing template/JSX equivalent, adapting syntax and scoped CSS as necessary. Use the same footer content on desktop and mobile; apply the supplied responsive rules. Do not replace the page shell.
 - Resolve all data-route/data-route-label placeholders to actual existing canonical routes. Reuse the embedded reference logo or the verified equivalent site asset and existing font. Verify social/Telegram links with the owner.
 - Preserve existing required legal, privacy, subscription/newsletter and other functionality. If a required link conflicts with the approved appearance, obtain approval for its placement.
-- Verify the desktop footer matches V22 and the mobile footer is unchanged.
+- Verify both footer views match V23, all links are reachable, and there is no horizontal overflow or overlap with the mobile bottom navigation.
 
 ## D. Validate and hand over without GitHub
 
