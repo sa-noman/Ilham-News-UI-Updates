@@ -20,7 +20,7 @@ Optional: subscribe(refresh) and onRouteChange(callback) return cleanup function
 Map Bengali labels to existing IDs/slugs, not arbitrary tags. Index 1 regions; index 2 latest/actual most-read/actual most-discussed; index 3 analysis/opinion/explainer; index 4 defence. Do not fake views or comments. If rankings are unavailable, report the blocker and obtain approval before release.
 Use existing modal-history/back conventions to dismiss sheet before leaving page; helper intentionally does not mutate browser history. Coordinate with existing modal manager and scroll lock (including iOS). The integration helper is a framework-neutral reference: if actual app owns rendering/scroll locking, port the algorithm instead of mounting competing DOM handlers.
 
-## V22 mobile chip transitions
+## V23 mobile chip transitions
 The mobile homepage International and Top News tab groups, and the same two groups inside the mobile bottom sheet, must use the identical 380ms directional horizontal slide as desktop (cubic-bezier(.3,.7,.2,1)). Animate content only; keep the header, chip positions, other dock sections and opening/closing behavior unchanged. Respect reduced motion and cancel an in-flight slide before switching again.
 The supplied dock.js and dock.css implement this for the two mobile dock chip groups. Keep the incoming and outgoing lists mounted for the motion, disable the old list's interactions, and do not combine the row-entry stagger with the chip slide. Other sheet openings retain the previous stagger.
 
