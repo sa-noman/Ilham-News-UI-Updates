@@ -1,16 +1,16 @@
-# Implementation Guide — Ilham News V22
+# Implementation Guide — Ilham News V23
 
 ## Objective
 This is not a website rebuild or replacement. Implement only the four approved UI enhancements while preserving the existing frontend and backend. This specification is intentionally framework-neutral.
 
 Original: https://ilhamnews.com/
-Approved visual reference: https://sa-noman.github.io/Ilham-News-UI-Updates/?v=22
+Approved visual reference: https://sa-noman.github.io/Ilham-News-UI-Updates/?v=23
 Reference motion/design source: https://github.com/sa-noman/Ilham-International-Website
-Frozen preview commit: 5285cea6311aa34e4680bc2c439765b17d861cb2
+Frozen preview commit: a148940d23556e77c0352dca4460f964c615ea65
 
 ## Delivery and fallback
 - GitHub handover: https://github.com/sa-noman/Ilham-News-UI-Updates/tree/main/Developer-Handover
-- Downloadable handover-only ZIP: https://github.com/sa-noman/Ilham-News-UI-Updates/archive/refs/heads/developer-handover-v22.zip
+- Downloadable handover-only ZIP: https://github.com/sa-noman/Ilham-News-UI-Updates/archive/refs/heads/developer-handover-v23.zip
 - If GitHub access, cloning, or integration fails, extract the saved ZIP and follow [Manual / Offline Implementation Guide](MANUAL-IMPLEMENTATION-GUIDE.md). Both methods require the actual production source; neither authorizes deploying the preview.
 
 ## 0. Inspect the actual application and establish baseline
@@ -35,11 +35,11 @@ The mobile homepage International and Top News tab groups, and the same two grou
 
 V22 preview-only correction: the saved HTML contained a captured browser-extension overlay ([data-lastpass-root]); the preview removes it before initializing the homepage tabs. Do not port extension-specific DOM removal into production. Use the actual application markup, confirm touch/pointer hit targets with normal browser behavior, and fix only application-owned stacking, overlays, or event bindings if necessary.
 
-## 4. Desktop Footer
-Use 04-Footer-Redesign/footer.html, footer.css and INTEGRATION.md. Integrate the approved design within the current desktop footer component. Resolve data-route placeholders using the actual existing URLs. Keep mobile footer unchanged. Existing newsletter and legally required links/functions must remain reachable; get owner approval for placement if required. No redesign elsewhere.
+## 4. Responsive Footer
+Use 04-Footer-Redesign/footer.html, footer.css and INTEGRATION.md. Integrate one shared footer design for desktop and mobile using the supplied responsive CSS (mobile <=700px). Resolve data-route placeholders using the actual existing URLs. Keep the same content, colors, logo and typography on both views; reflow columns vertically on mobile and keep the bottom navigation clear of footer links. Existing newsletter and legally required links/functions must remain reachable; get owner approval for placement if required. No redesign elsewhere.
 
 ## 5. Verify and release
-- Run existing lint, typecheck, unit/integration tests and production build. Verify the actual integrated app on staging against the original site and V22.
+- Run existing lint, typecheck, unit/integration tests and production build. Verify the actual integrated app on staging against the original site and V23.
 - Complete TESTING-CHECKLIST.md, capture browser/device evidence, test all new buttons and existing features, verify real rankings/data and canonical URLs.
 - Review the diff to ensure backend/database/API contracts, routing, CMS, authentication, and other unrelated functionality did not change.
 - Use four feature-specific commits or a clearly scoped PR. Include file list and test evidence, known limitations and any explicitly approved exceptions.
@@ -55,4 +55,4 @@ Use 04-Footer-Redesign/footer.html, footer.css and INTEGRATION.md. Integrate the
 5. Release/rollback plan and owner approval.
 
 ## Status and limitation
-The handover author has inspected the V22 preview repository, not the original application's source or backend. Included code is a scoped reference and must be adapted to the real framework. V22 is a saved-page prototype with test data for some panels. It is not a source of truth for real rankings or routes. No production integration or full browser acceptance test is claimed here.
+The handover author has inspected the V23 preview repository, not the original application's source or backend. Included code is a scoped reference and must be adapted to the real framework. V23 is a saved-page prototype with test data for some panels. It is not a source of truth for real rankings or routes. No production integration or full browser acceptance test is claimed here.
