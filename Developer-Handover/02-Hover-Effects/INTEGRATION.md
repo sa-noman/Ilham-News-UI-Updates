@@ -1,6 +1,6 @@
 # Desktop hover
 
-Use hover.css as V22 visual reference. Generated CSS module class fragments describe the saved DOM, not necessarily the actual source. Map to production components/local styles. Scope broad a/button rules to intended UI; do not affect admin, auth, forms or unrelated components.
+Use hover.css as V23 visual reference. Generated CSS module class fragments describe the saved DOM, not necessarily the actual source. Map to production components/local styles. Scope broad a/button rules to intended UI; do not affect admin, auth, forms or unrelated components.
 
 Desktop >=701px with fine pointer and hover capability. Normal state is unchanged.
 - Headline/link: green #075449, 160ms.
